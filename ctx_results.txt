@@ -1,0 +1,5 @@
+ID=240108019 HOST=DESKTOP-4PDK1IR
+python burn.py --calibrate -> 1,000,000 rounds took 0.103 s -> saved 145213051 rounds (~15 s)
+python burn.py             -> elapsed=13.85s
+python burn.py --ctx       -> elapsed=13.98s context_switches=979
+python sleeper.py          -> elapsed=10.46s context_switches=1007

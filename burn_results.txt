@@ -1,0 +1,16 @@
+﻿ID=240108019 HOST=DESKTOP-4PDK1IR TIME=2026-12-19 13:23:55
+logical processors N = 16
+
+Test 1: N = 16 copies  (total wall time 26.5 s)
+  normal copies=16  finished after: min= 22.01s  avg= 23.37s  max= 26.40s
+
+Test 2: 2N = 32 copies  (total wall time 52.2 s)
+  normal copies=32  finished after: min= 22.10s  avg= 40.26s  max= 52.11s
+
+Test 3a: 2N = 32 copies, half at lowest priority  (total wall time 61.2 s)
+  normal copies=16  finished after: min= 26.85s  avg= 28.97s  max= 34.32s
+  low    copies=16  finished after: min= 54.21s  avg= 57.28s  max= 61.13s
+
+Test 3b: 4N = 64 copies, half at lowest priority  (total wall time 117.3 s)
+  normal copies=32  finished after: min= 28.89s  avg= 48.25s  max= 61.85s
+  low    copies=32  finished after: min= 80.68s  avg=105.59s  max=117.24s
