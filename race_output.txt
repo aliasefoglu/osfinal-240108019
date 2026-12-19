@@ -1,0 +1,44 @@
+﻿ID=240108019 HOST=DESKTOP-4PDK1IR TIME=2026-12-19 18:28:36
+Python 3.13.9, threads (PROD) = 4, 200000 increments each, default switch interval = 0.005 s
+
+1) counter += 1 without a lock
+  run 1: counter= 800000  expected=800000  lost=      0  time=0.071s
+  run 2: counter= 800000  expected=800000  lost=      0  time=0.070s
+  run 3: counter= 800000  expected=800000  lost=      0  time=0.076s
+  run 4: counter= 800000  expected=800000  lost=      0  time=0.075s
+  run 5: counter= 800000  expected=800000  lost=      0  time=0.077s
+  average time 0.074s
+
+2) counter += 1 without a lock, switch interval = 0.000001 s
+  run 1: counter= 800000  expected=800000  lost=      0  time=0.093s
+  run 2: counter= 800000  expected=800000  lost=      0  time=0.093s
+  run 3: counter= 800000  expected=800000  lost=      0  time=0.096s
+  run 4: counter= 800000  expected=800000  lost=      0  time=0.100s
+  run 5: counter= 800000  expected=800000  lost=      0  time=0.096s
+  average time 0.095s
+
+3) read / call / write without a lock, switch interval = 0.000001 s
+  run 1: counter= 332304  expected=800000  lost= 467696  time=0.169s
+  run 2: counter= 365718  expected=800000  lost= 434282  time=0.212s
+  run 3: counter= 339701  expected=800000  lost= 460299  time=0.192s
+  run 4: counter= 329526  expected=800000  lost= 470474  time=0.156s
+  run 5: counter= 334170  expected=800000  lost= 465830  time=0.162s
+  average time 0.178s
+
+4) counter += 1 with threading.Lock
+  run 1: counter= 800000  expected=800000  lost=      0  time=0.289s
+  run 2: counter= 800000  expected=800000  lost=      0  time=1.187s
+  run 3: counter= 800000  expected=800000  lost=      0  time=0.954s
+  run 4: counter= 800000  expected=800000  lost=      0  time=0.736s
+  run 5: counter= 800000  expected=800000  lost=      0  time=0.697s
+  average time 0.773s
+
+5) read / call / write with threading.Lock, switch interval = 0.000001 s
+  run 1: counter= 800000  expected=800000  lost=      0  time=4.644s
+  run 2: counter= 800000  expected=800000  lost=      0  time=1.860s
+  run 3: counter= 800000  expected=800000  lost=      0  time=1.108s
+  run 4: counter= 800000  expected=800000  lost=      0  time=1.118s
+  run 5: counter= 800000  expected=800000  lost=      0  time=1.151s
+  average time 1.976s
+
+Lock cost: 0.773s with lock vs 0.074s without -> 10.5x slower

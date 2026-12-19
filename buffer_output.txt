@@ -1,0 +1,38 @@
+﻿ID=240108019 HOST=DESKTOP-4PDK1IR TIME=2026-12-19 18:45:31
+producers=4 consumers=3 BUF=5 items K=4700
+
+slots=  1: times 0.174, 0.199, 0.212 s  median=0.199 s
+  items per consumer: [1567, 1567, 1566]
+  every item 1..4700 consumed exactly once: True
+SUM 11047350 EXPECTED 11047350
+
+slots=  5: times 0.088, 0.114, 0.117 s  median=0.114 s
+  items per consumer: [1460, 1600, 1640]
+  every item 1..4700 consumed exactly once: True
+SUM 11047350 EXPECTED 11047350
+
+slots= 50: times 0.037, 0.046, 0.046 s  median=0.046 s
+  items per consumer: [3300, 350, 1050]
+  every item 1..4700 consumed exactly once: True
+SUM 11047350 EXPECTED 11047350
+ID=240108019 HOST=DESKTOP-4PDK1IR TIME=2026-12-19 18:45:41
+producers=4 consumers=3 BUF=5 items K=4700
+
+Q10: no Lock (switch interval 0.000001 s), 5 runs
+  run 1: finished  SUM 11047350 EXPECTED 11047350  consumed=4700  missing=0  twice=0  every item once=True
+  run 2: finished  SUM 11047350 EXPECTED 11047350  consumed=4700  missing=0  twice=0  every item once=True
+  run 3: finished  SUM 11047350 EXPECTED 11047350  consumed=4700  missing=0  twice=0  every item once=True
+  run 4: finished  SUM 11047350 EXPECTED 11047350  consumed=4700  missing=0  twice=0  every item once=True
+  run 5: finished  SUM 11047350 EXPECTED 11047350  consumed=4700  missing=0  twice=0  every item once=True
+
+Q10: no Lock + a function call between reading and writing the index (switch interval 0.000001 s), 5 runs
+  run 1: STUCK after 10.0 s  SUM 11051426 EXPECTED 11047350  consumed=4701  missing=722  twice=723  every item once=False
+  run 2: finished  SUM 11052346 EXPECTED 11047350  consumed=4700  missing=655  twice=655  every item once=False
+  run 3: STUCK after 10.0 s  SUM 11051927 EXPECTED 11047350  consumed=4701  missing=663  twice=664  every item once=False
+  run 4: finished  SUM 11048686 EXPECTED 11047350  consumed=4700  missing=667  twice=667  every item once=False
+  run 5: STUCK after 10.0 s  SUM 11055376 EXPECTED 11047350  consumed=4702  missing=787  twice=789  every item once=False
+ID=240108019 HOST=DESKTOP-4PDK1IR TIME=2026-12-19 18:57:29
+producers=4 consumers=3 BUF=5 items K=4700
+
+Q10: Lock taken BEFORE waiting on the semaphore (wrong order), 5 s timeout
+  STUCK after 5.0 s: a thread holds the lock and waits on a semaphore, the others wait for the lock -> deadlock
