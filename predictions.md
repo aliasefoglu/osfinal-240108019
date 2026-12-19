@@ -27,3 +27,8 @@ Recalled initial expectations, documented after measurement.
 
 - I expect around 16,384 page faults in the first pass because we access each page for the first time.
 - I think the second pass will be faster because the pages are already in RAM and there should be fewer page faults.
+
+## Part D - Threads and synchronization (written BEFORE running anything)
+
+- D1: Out of 800,000 increments, I expect about 100,000 to be lost because multiple threads can update the counter at the same time.
+- D2: The fastest buffer size will be 50 slots because it can store more items and threads will spend less time waiting.
