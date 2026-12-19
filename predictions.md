@@ -16,3 +16,9 @@ Recalled initial expectations, documented after measurement.
 - Lowest average waiting time: I predict HRRN because it considers both the burst time and the waiting time of each process when selecting the next job.
 
 - Lowest average response time: I predict Round Robin because it gives each process a turn on the CPU, allowing processes to start execution earlier.
+
+## Part C - Memory and paging (before simulation)
+
+1. I predict around 10 page faults for LRU with 4 frames because there are 7 different pages and some pages may need to be loaded again.
+
+2. I expect fewer page faults when the number of FIFO frames increases from 4 to 5 because more pages can stay in memory. However, Belady's anomaly is also possible.
