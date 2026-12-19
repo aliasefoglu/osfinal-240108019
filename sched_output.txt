@@ -1,0 +1,42 @@
+﻿ID=240108019 HOST=DESKTOP-4PDK1IR TIME=2026-12-19 12:57:11
+Jobs: 6  RR quantum Q=4  Variant: HRRN
+
+FCFS
+|P1 0-4 |P5 4-13 |P4 13-18 |P2 18-28 |P3 28-39 |P6 39-47 |
+  P1: arrival= 0 burst= 4 completion= 4 TAT= 4 W= 0 R= 0
+  P2: arrival= 6 burst=10 completion=28 TAT=22 W=12 R=12
+  P3: arrival= 7 burst=11 completion=39 TAT=32 W=21 R=21
+  P4: arrival= 2 burst= 5 completion=18 TAT=16 W=11 R=11
+  P5: arrival= 1 burst= 9 completion=13 TAT=12 W= 3 R= 3
+  P6: arrival= 8 burst= 8 completion=47 TAT=39 W=31 R=31
+AVG FCFS W=13.00 TAT=20.83 R=13.00
+
+SJF
+|P1 0-4 |P4 4-9 |P6 9-17 |P5 17-26 |P2 26-36 |P3 36-47 |
+  P1: arrival= 0 burst= 4 completion= 4 TAT= 4 W= 0 R= 0
+  P2: arrival= 6 burst=10 completion=36 TAT=30 W=20 R=20
+  P3: arrival= 7 burst=11 completion=47 TAT=40 W=29 R=29
+  P4: arrival= 2 burst= 5 completion= 9 TAT= 7 W= 2 R= 2
+  P5: arrival= 1 burst= 9 completion=26 TAT=25 W=16 R=16
+  P6: arrival= 8 burst= 8 completion=17 TAT= 9 W= 1 R= 1
+AVG SJF W=11.33 TAT=19.17 R=11.33
+
+RR
+|P1 0-4 |P5 4-8 |P4 8-12 |P2 12-16 |P3 16-20 |P6 20-24 |P5 24-28 |P4 28-29 |P2 29-33 |P3 33-37 |P6 37-41 |P5 41-42 |P2 42-44 |P3 44-47 |
+  P1: arrival= 0 burst= 4 completion= 4 TAT= 4 W= 0 R= 0
+  P2: arrival= 6 burst=10 completion=44 TAT=38 W=28 R= 6
+  P3: arrival= 7 burst=11 completion=47 TAT=40 W=29 R= 9
+  P4: arrival= 2 burst= 5 completion=29 TAT=27 W=22 R= 6
+  P5: arrival= 1 burst= 9 completion=42 TAT=41 W=32 R= 3
+  P6: arrival= 8 burst= 8 completion=41 TAT=33 W=25 R=12
+AVG RR W=22.67 TAT=30.50 R=6.00
+
+HRRN
+|P1 0-4 |P4 4-9 |P5 9-18 |P6 18-26 |P2 26-36 |P3 36-47 |
+  P1: arrival= 0 burst= 4 completion= 4 TAT= 4 W= 0 R= 0
+  P2: arrival= 6 burst=10 completion=36 TAT=30 W=20 R=20
+  P3: arrival= 7 burst=11 completion=47 TAT=40 W=29 R=29
+  P4: arrival= 2 burst= 5 completion= 9 TAT= 7 W= 2 R= 2
+  P5: arrival= 1 burst= 9 completion=18 TAT=17 W= 8 R= 8
+  P6: arrival= 8 burst= 8 completion=26 TAT=18 W=10 R=10
+AVG HRRN W=11.50 TAT=19.33 R=11.50
