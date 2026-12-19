@@ -1,1 +1,14 @@
-﻿December 17, 2026. I asked AI about the project rules, the repo name, and Git errors. I used its advice to fix the folder setup. I did not use AI to write project code.
+﻿## Day 1 - 2026-12-17
+
+December 17, 2026. I asked AI about the project rules, the repo name, and Git errors. I used its advice to fix the folder setup. I did not use AI to write project code.
+
+## Day 2 - 2026-12-18
+
+- Prompt: Explain physical CPU cores and logical processors, and review my Part A answers and predictions.
+- Use: Improved my understanding of CPU architecture and received feedback on my answers and predictions.
+
+## Day 3 - 2026-12-19
+
+- Prompt: Explain FCFS, SJF, Round Robin, and HRRN.
+- Use: Studied scheduling algorithms and their selection criteria through examples.
+
