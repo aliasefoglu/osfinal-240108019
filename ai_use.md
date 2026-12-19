@@ -12,3 +12,5 @@ December 17, 2026. I asked AI about the project rules, the repo name, and Git er
 - Prompt: Explain FCFS, SJF, Round Robin, and HRRN.
 - Use: Studied scheduling algorithms and their selection criteria through examples.
 
+- Prompt: Asked AI to explain CPU scheduling, page replacement algorithms, race conditions, semaphores and deadlocks.
+- Use: I used the explanations to understand the concepts and review my work for Parts B, C and D.

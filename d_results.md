@@ -20,10 +20,12 @@ Why I did not lose updates, and what `sys.setswitchinterval` changes:
 In CPython only one thread can run Python code at a time (the GIL). The switch interval
 (default 0.005 s) is how long a thread may run before Python asks it to give the GIL to
 another thread. `sys.setswitchinterval(0.000001)` makes Python ask much more often.
-But the running thread only gives the GIL away at certain points in the bytecode (for
-example at a function call or at the start of the next loop round), not between reading
-`counter` and writing it back. So in my Python version `counter += 1` behaved like one
-step and no update was lost, even with a tiny switch interval. Changing the interval only
+As far as I understand, the running thread gives the GIL away only at certain points in
+the bytecode (for example at a function call or at the start of the next loop round).
+In my test with CPython 3.13.9 (with the GIL) this did not happen between reading
+`counter` and writing it back: `counter += 1` behaved like one step and no update was
+lost in 10 runs, even with a tiny switch interval.  This may be different in other
+Python versions (for example the free-threaded build without the GIL). Changing the interval only
 made the program a bit slower (0.074 s -> 0.095 s), because of more thread switches.
 
 To show that the race is still real, test 3 does the same in three steps: read the value,
@@ -93,17 +95,17 @@ so they compete for fork 0 first, and a cycle where everyone holds one fork and 
 the next one cannot happen anymore.
 
 ## Q10. Removing the Lock / taking the Lock before the semaphore
-Without the Lock (`--nolock`): in the normal version I saw no error in 5 runs, for the
-same reason as in D1 (Python did not switch threads between reading and changing the
-index). When I added a function call between reading the index and writing it, it went
+Without the Lock (`--nolock`): in the normal version I saw no error in 5 runs, probably
+for the same reason as in D1 (in my test no thread switch happened between reading and
+changing the index). When I added a function call between reading the index and writing it, it went
 wrong in all 5 runs: 655-787 items were missing and about the same number were consumed
 twice (two producers wrote into the same slot, or two consumers read the same slot), the
 SUM was wrong, and in 3 runs the program got stuck, probably because a "stop" item was
 overwritten and a consumer waited forever. So the semaphores only count the slots,
 the Lock is needed so that two threads do not change the same slot and index at once.
 
-Lock before the semaphore (`--lockfirst`): the program got stuck after a few items and
-my 5 s timeout reported it. A thread takes the Lock and then waits on the semaphore (for
+Lock before the semaphore (`--lockfirst`): the program got stuck and my 5 s timeout
+reported it. A thread takes the Lock and then waits on the semaphore (for
 example a producer waits for a free slot while holding the Lock). The thread that could
 free a slot (a consumer) first needs the Lock, so it waits for the producer, and the
 producer waits for it: a deadlock. The Lock must be taken only after the wait on the

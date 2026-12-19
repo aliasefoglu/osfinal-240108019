@@ -37,3 +37,32 @@ Note: This entry was documented on the morning of Day 3.
 - How to obtain system information using PowerShell.
 - My system uses a page size of 4096 bytes.
 - Why CPU scheduling is necessary even on multicore systems.
+
+
+
+
+## Day 3 — 2026-12-19, 10:40–19:35 (with breaks)
+
+### Work completed
+- Part B: hand Gantt charts for RR and HRRN, sched.py, burn.py tests with 16/32/64
+  copies, context switches, answers Q3-Q5.
+- Part C: hand tables for LRU and Clock, paging.py, touch.py first-touch test,
+  answers Q6-Q8.
+- Part D: race.py, buffer.py, philo.py, wait-for graph on paper, answers Q9-Q11.
+
+### Problems and solutions
+- In my test, counter += 1 never lost an update, even with a tiny switch interval.
+  My explanation: in my CPython 3.13.9 (with the GIL) a thread switch did not happen
+  between the read and the write of counter += 1 in this test. When I put a function
+  call between the read and the write, many updates were lost.
+- My Clock table had page 2 in frame 1 two steps too early (steps 11-12). Claude found
+  the error when it checked the photo of my paper. I corrected it on the paper before
+  I committed the photo and before I wrote or ran paging.py. Later paging.py gave the
+  same result as my corrected table.
+- Tee-Object saved a file as UTF-16; I converted it to UTF-8.
+
+### What I learned
+- The order of Lock and Semaphore matters: taking the Lock first and then waiting on
+  the semaphore gives a deadlock.
+- A global order for taking forks breaks circular wait, but it is not fully fair
+  (philosophers 0 and 4 ate about half as often).
