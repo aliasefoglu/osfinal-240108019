@@ -22,3 +22,8 @@ Recalled initial expectations, documented after measurement.
 1. I predict around 10 page faults for LRU with 4 frames because there are 7 different pages and some pages may need to be loaded again.
 
 2. I expect fewer page faults when the number of FIFO frames increases from 4 to 5 because more pages can stay in memory. However, Belady's anomaly is also possible.
+
+## Part C3 - First touch (written BEFORE running touch.py)
+
+- I expect around 16,384 page faults in the first pass because we access each page for the first time.
+- I think the second pass will be faster because the pages are already in RAM and there should be fewer page faults.
