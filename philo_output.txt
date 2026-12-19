@@ -1,0 +1,18 @@
+﻿ID=240108019 HOST=DESKTOP-4PDK1IR TIME=2026-12-19 19:16:48
+Version 1: everyone takes the left fork first
+DEADLOCK: nobody has eaten for 3.0 s
+  fork 0: held by philosopher 0
+  fork 1: held by philosopher 1
+  fork 2: held by philosopher 2
+  fork 3: held by philosopher 3
+  fork 4: held by philosopher 4
+  philosopher 0 waits for fork 1 (held by philosopher 1)
+  philosopher 1 waits for fork 2 (held by philosopher 2)
+  philosopher 2 waits for fork 3 (held by philosopher 3)
+  philosopher 3 waits for fork 4 (held by philosopher 4)
+  philosopher 4 waits for fork 0 (held by philosopher 0)
+Meals per philosopher: [0, 0, 0, 0, 0]  (total 0)
+ID=240108019 HOST=DESKTOP-4PDK1IR TIME=2026-12-19 19:17:40
+Version 2: forks are taken in order (smaller number first)
+No deadlock in 30 s
+Meals per philosopher: [74, 147, 148, 149, 73]  (total 591)
