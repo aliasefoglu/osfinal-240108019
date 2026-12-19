@@ -1,0 +1,18 @@
+﻿ID=240108019 HOST=DESKTOP-4PDK1IR TIME=2026-12-19 18:04:14
+S = 128 MB -> reserving S/2 = 64 MB = 16384 pages of 4096 bytes
+before first pass : faults=    4100  memory=   15.7 MB
+after first pass  : faults=   20537  memory=   79.7 MB   time=   37.6 ms  new faults=16437
+after second pass : faults=   20550  memory=   79.7 MB   time=    1.8 ms  new faults=13
+expected faults in first pass: 16384   first/second time = 20.5x
+ID=240108019 HOST=DESKTOP-4PDK1IR TIME=2026-12-19 18:04:29
+S = 128 MB -> reserving S/2 = 64 MB = 16384 pages of 4096 bytes
+before first pass : faults=    4004  memory=   15.3 MB
+after first pass  : faults=   20442  memory=   79.4 MB   time=   41.7 ms  new faults=16438
+after second pass : faults=   20454  memory=   79.4 MB   time=    1.7 ms  new faults=12
+expected faults in first pass: 16384   first/second time = 24.2x
+ID=240108019 HOST=DESKTOP-4PDK1IR TIME=2026-12-19 18:04:41
+S = 128 MB -> reserving S/2 = 64 MB = 16384 pages of 4096 bytes
+before first pass : faults=    4014  memory=   15.4 MB
+after first pass  : faults=   20453  memory=   79.4 MB   time=   29.3 ms  new faults=16439
+after second pass : faults=   20465  memory=   79.4 MB   time=    1.1 ms  new faults=12
+expected faults in first pass: 16384   first/second time = 27.7x
