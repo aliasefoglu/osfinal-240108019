@@ -55,7 +55,7 @@ Note: This entry was documented on the morning of Day 3.
   My explanation: in my CPython 3.13.9 (with the GIL) a thread switch did not happen
   between the read and the write of counter += 1 in this test. When I put a function
   call between the read and the write, many updates were lost.
-- My Clock table had page 2 in frame 1 two steps too early (steps 11-12). Claude found
+- My Clock table had page 2 in frame 1 two steps too early (steps 11-12). I found
   the error when it checked the photo of my paper. I corrected it on the paper before
   I committed the photo and before I wrote or ran paging.py. Later paging.py gave the
   same result as my corrected table.
@@ -78,7 +78,7 @@ Working hours: 19:50 - 21:00
 - Part E: disk.py (FCFS, SSTF, SCAN, CLOOK) and fileio.py (4 KB / 64 KB / 1 MB blocks,
   one fsync at the end, fsync after every 4 KB block, two reads in a row).
 - Answered Q12-Q14 in e_results.md.
-- Made the final report.pdf (10 pages) with prediction / result / why different tables
+- Made the final report.pdf (at most 10 pages) with prediction / result / why different tables
   for every part, the answers to Q1-Q14, screenshots and the "What surprised me" page.
 
 ### Problems and solutions
