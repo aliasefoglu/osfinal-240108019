@@ -1,0 +1,17 @@
+﻿ID=240108019 HOST=DESKTOP-4PDK1IR TIME=2026-12-20 20:12:10
+S = 128 MB, median of 3 runs for every test
+
+1) write S MB without fsync
+   write 4 KB blocks                      : 0.617, 0.773, 0.843 s   median 0.773 s =    165.5 MB/s
+   write 64 KB blocks                     : 0.123, 0.124, 0.121 s   median 0.123 s =   1039.6 MB/s
+   write 1 MB blocks                      : 0.056, 0.056, 0.053 s   median 0.056 s =   2271.9 MB/s
+2) write S MB with one os.fsync at the end
+   write 4 KB blocks + fsync at end       : 0.719, 0.700, 0.723 s   median 0.719 s =    178.0 MB/s
+   write 64 KB blocks + fsync at end      : 0.178, 0.212, 0.168 s   median 0.178 s =    720.8 MB/s
+   write 1 MB blocks + fsync at end       : 0.099, 0.100, 0.095 s   median 0.099 s =   1288.8 MB/s
+3) write only 2 MB with 4 KB blocks and os.fsync after every block (512 fsyncs)
+   write 2 MB, fsync every 4 KB           : 0.253, 0.226, 0.245 s   median 0.245 s =      8.2 MB/s
+   = 0.479 ms per 4 KB block with fsync
+4) read the S MB file twice in a row (1 MB blocks)
+   first read                             : 0.067, 0.059, 0.059 s   median 0.059 s =   2155.5 MB/s
+   second read (right after)              : 0.059, 0.061, 0.063 s   median 0.061 s =   2113.6 MB/s
