@@ -82,7 +82,8 @@ Working hours: 19:50 - 21:40
   for every part, the answers to Q1-Q14, screenshots and the "What surprised me" page.
 - Rewrote ai_use.md so that it lists every use of AI on every day.
 - Applied fixes after a code review and ran the changed programs again.
-- Removed the .github folder of a VS Code extension from the repository.
+- Checked the .github folder of a VS Code extension: it was never in the repository,
+  so I only added it to .gitignore.
 
 ### Problems and solutions
 - The first versions of disk.py and fileio.py did not follow the task text (MOVE instead
