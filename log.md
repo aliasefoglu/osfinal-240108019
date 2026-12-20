@@ -71,7 +71,7 @@ Note: This entry was documented on the morning of Day 3.
 
 
 ## Day 4 - 2026-12-20
-Working hours: 19:50 - 21:00
+Working hours: 19:50 - 21:40
 
 ### Work completed
 - Wrote the Part E predictions before running anything and committed them.
@@ -80,6 +80,9 @@ Working hours: 19:50 - 21:00
 - Answered Q12-Q14 in e_results.md.
 - Made the final report.pdf (at most 10 pages) with prediction / result / why different tables
   for every part, the answers to Q1-Q14, screenshots and the "What surprised me" page.
+- Rewrote ai_use.md so that it lists every use of AI on every day.
+- Applied fixes after a code review and ran the changed programs again.
+- Removed the .github folder of a VS Code extension from the repository.
 
 ### Problems and solutions
 - The first versions of disk.py and fileio.py did not follow the task text (MOVE instead
@@ -90,9 +93,20 @@ Working hours: 19:50 - 21:00
   variation, not as a real effect of fsync.
 - The second read of the file was not faster than the first, probably because the file
   was still in the cache after writing it.
+- A code review found three problems: FCFS in disk.py did not follow Exact rule 11 (a
+  request at the head position must be served at once), five programs printed a fixed
+  student ID, and buffer.py checked only the last of 3 runs. I fixed them and ran the
+  programs again: disk.py gives the same TOTAL lines for my head (33) and serves 101 at
+  once with --head 101 (disk_head101.txt); buffer.py now checks all 3 runs
+  (buffer_check_all_runs.txt, all True); burn.py and sleeper.py now print the
+  ID/HOST/TIME line (ctx_output.txt: 1181 and 1020 context switches). The report uses my
+  first measurement (979 and 1007, ctx_results.txt); the new numbers are a bit different,
+  but sleeper.py again made about one switch per sleep.
 
 ### What I learned
 - Writing without fsync can return before the data is on the disk; fsync after every
   small block made writing about 20 times slower.
 - For an SSD, ordering requests by cylinder helps much less than on a hard disk, but
   merging small requests into big ones still helps a lot (1 MB blocks 14x faster).
+- My programs must follow the exact rules also for other parameters (for example another
+  head position or another student ID), not only for my own numbers.
