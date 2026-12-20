@@ -32,3 +32,8 @@ Recalled initial expectations, documented after measurement.
 
 - D1: Out of 800,000 increments, I expect about 100,000 to be lost because multiple threads can update the counter at the same time.
 - D2: The fastest buffer size will be 50 slots because it can store more items and threads will spend less time waiting.
+
+## Part E - File I/O (written BEFORE running fileio.py)
+
+- E1: I expect writing with 1 MB blocks to be faster than 4 KB blocks because we can write more data at once and make fewer system calls.
+- E2: I expect writing with fsync to be about 10 times slower because the program has to wait for the data to be written to the disk.
