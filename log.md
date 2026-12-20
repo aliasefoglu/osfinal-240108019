@@ -56,7 +56,7 @@ Note: This entry was documented on the morning of Day 3.
   between the read and the write of counter += 1 in this test. When I put a function
   call between the read and the write, many updates were lost.
 - My Clock table had page 2 in frame 1 two steps too early (steps 11-12). I found
-  the error when it checked the photo of my paper. I corrected it on the paper before
+  the error when I checked the photo of my paper. I corrected it on the paper before
   I committed the photo and before I wrote or ran paging.py. Later paging.py gave the
   same result as my corrected table.
 - Tee-Object saved a file as UTF-16; I converted it to UTF-8.
