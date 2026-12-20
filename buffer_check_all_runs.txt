@@ -1,0 +1,17 @@
+﻿ID=240108019 HOST=DESKTOP-4PDK1IR TIME=2026-12-20 21:28:49
+producers=4 consumers=3 BUF=5 items K=4700
+
+slots=  1: times 0.105, 0.108, 0.109 s  median=0.108 s
+  items per consumer: [1567, 1567, 1566]
+  every item 1..4700 consumed exactly once in all 3 runs: True
+SUM 11047350 EXPECTED 11047350
+
+slots=  5: times 0.061, 0.066, 0.068 s  median=0.066 s
+  items per consumer: [600, 2125, 1975]
+  every item 1..4700 consumed exactly once in all 3 runs: True
+SUM 11047350 EXPECTED 11047350
+
+slots= 50: times 0.023, 0.024, 0.027 s  median=0.024 s
+  items per consumer: [2225, 50, 2425]
+  every item 1..4700 consumed exactly once in all 3 runs: True
+SUM 11047350 EXPECTED 11047350

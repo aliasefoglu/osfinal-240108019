@@ -5,6 +5,13 @@ import sys                                # Checks the operating system
 import time                               # Measures the running time
 from datetime import datetime             # Gets the current date and time
 
+
+def read_student_id(path="params.txt"):   # Reads my student ID from params.txt
+    with open(path, encoding="utf-8-sig") as file:
+        for line in file:
+            if line.startswith("Student ID"):
+                return line.split(":", 1)[1].strip()
+
 processor_count = os.cpu_count()          # Stores the number of logical processors
 
 def start_copy(low):                      # Starts one copy of burn.py
@@ -54,7 +61,7 @@ def experiment(title, normal, low):       # Runs one CPU experiment
                   f"avg={average:6.2f}s  max={maximum:6.2f}s")
 
 def main():                               # Runs all CPU experiments
-    print(f"ID=240108019 HOST={socket.gethostname()} "
+    print(f"ID={read_student_id()} HOST={socket.gethostname()} "
           f"TIME={datetime.now():%Y-%m-%d %H:%M:%S}")
     print(f"logical processors N = {processor_count}")
     experiment(

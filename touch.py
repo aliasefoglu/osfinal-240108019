@@ -6,6 +6,13 @@ import sys                                # Checks the operating system
 import time                               # Measures the running time
 from datetime import datetime             # Gets the current date and time
 
+
+def read_student_id(path="params.txt"):   # Reads my student ID from params.txt
+    with open(path, encoding="utf-8-sig") as file:
+        for line in file:
+            if line.startswith("Student ID"):
+                return line.split(":", 1)[1].strip()
+
 page_size = 4096                          # Stores the page size in bytes
 
 def read_size_mb(path="params.txt"):       # Reads the file size from params.txt
@@ -45,7 +52,7 @@ def one_pass(memory, size):               # Writes one byte into each page
     return end_time - start_time          # Returns the running time
 
 def main():                               # Runs the memory experiment
-    print(f"ID=240108019 HOST={socket.gethostname()} "
+    print(f"ID={read_student_id()} HOST={socket.gethostname()} "
           f"TIME={datetime.now():%Y-%m-%d %H:%M:%S}")
     file_size = read_size_mb()            # Reads the file size in MB
     half_size = file_size // 2            # Calculates half of the file size

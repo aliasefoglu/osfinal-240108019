@@ -1,0 +1,16 @@
+﻿ID=240108019 HOST=DESKTOP-4PDK1IR TIME=2026-12-20 21:28:28
+head=101  requests=134 131 27 65 101 172 75 103
+
+FCFS: 101 -> 101 -> 134 -> 131 -> 27 -> 65 -> 172 -> 75 -> 103
+TOTAL FCFS 410
+
+SSTF: 101 -> 101 -> 103 -> 75 -> 65 -> 27 -> 131 -> 134 -> 172
+TOTAL SSTF 223
+
+SCAN: 101 -> 101 -> 103 -> 131 -> 134 -> 172 -> 199 -> 75 -> 65 -> 27
+TOTAL SCAN 270
+
+CLOOK: 101 -> 101 -> 103 -> 131 -> 134 -> 172 -> 27 -> 65 -> 75
+TOTAL CLOOK 264
+
+(SCAN goes to the edge 199 before it turns. CLOOK: the jump back to the lowest request counts as head movement, Exact rule 10.)

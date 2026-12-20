@@ -5,6 +5,13 @@ import threading                          # Creates and manages threads
 import time                               # Measures time and pauses threads
 from datetime import datetime             # Gets the current date and time
 
+
+def read_student_id(path="params.txt"):   # Reads my student ID from params.txt
+    with open(path, encoding="utf-8-sig") as file:
+        for line in file:
+            if line.startswith("Student ID"):
+                return line.split(":", 1)[1].strip()
+
 philosopher_count = 5                    # Number of philosophers and forks
 forks = []                               # Stores the locks for each fork
 
@@ -92,7 +99,7 @@ def main():                               # Runs the dining philosophers experim
         version = int(sys.argv[1])        # Reads the selected version
     else:
         version = 1                       # Uses version 1 by default
-    print(f"ID=240108019 HOST={socket.gethostname()} "
+    print(f"ID={read_student_id()} HOST={socket.gethostname()} "
           f"TIME={datetime.now():%Y-%m-%d %H:%M:%S}")
     if version == 1:
         description = "everyone takes the left fork first"

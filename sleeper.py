@@ -4,11 +4,18 @@ import time                               # Measures time and pauses execution
 from datetime import datetime             # Gets the current date and time
 from ctxswitch import context_switches, difference  # Measures context switches
 
+
+def read_student_id(path="params.txt"):   # Reads my student ID from params.txt
+    with open(path, encoding="utf-8-sig") as file:
+        for line in file:
+            if line.startswith("Student ID"):
+                return line.split(":", 1)[1].strip()
+
 sleep_count = 1000                        # Number of sleep operations
 sleep_time = 0.010                        # Sleep duration in seconds
 
 def main():                               # Runs the sleeper program
-    print(f"ID=240108019 HOST={socket.gethostname()} "
+    print(f"ID={read_student_id()} HOST={socket.gethostname()} "
           f"TIME={datetime.now():%Y-%m-%d %H:%M:%S}")
     before = context_switches()           # Reads context switches before sleeping
     start_time = time.perf_counter()      # Starts the timer

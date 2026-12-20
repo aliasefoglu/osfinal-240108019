@@ -191,10 +191,13 @@ def main():                               # Runs all buffer experiments
 
     for slots in (1, buffer_size, 10 * buffer_size):
         times = []                        # Stores the running times
+        all_once = True                   # Becomes False if any run is wrong
         for number in range(3):           # Runs each buffer size three times
             items, per_consumer, seconds, stuck = run(slots, producer_count, consumer_count, item_count)
             times.append(seconds)         # Saves the running time
-        total, expected, once = check(items, item_count)
+            total, expected, once = check(items, item_count)   # Checks EVERY run
+            if not once or total != expected:
+                all_once = False
         times.sort()                      # Sorts the three running times
         median = times[1]                 # Gets the middle running time
         formatted_times = []
@@ -204,7 +207,7 @@ def main():                               # Runs all buffer experiments
         print(f"\nslots={slots:3}: times {time_text} s  "
               f"median={median:.3f} s")
         print(f"  items per consumer: {per_consumer}")
-        print(f"  every item 1..{item_count} consumed exactly once: {once}")
+        print(f"  every item 1..{item_count} consumed exactly once in all 3 runs: {all_once}")
         print(f"SUM {total} EXPECTED {expected}")
 
 if __name__ == "__main__":                # Runs only when started directly

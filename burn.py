@@ -5,7 +5,13 @@ import time                               # Measures the running time
 from datetime import datetime             # Gets the current date and time
 from ctxswitch import context_switches, difference  # Measures context switches
 
-work_file = "burn_work.txt"                # Stores the number of loop rounds
+def read_student_id(path="params.txt"):   # Reads my student ID from params.txt
+    with open(path, encoding="utf-8-sig") as file:
+        for line in file:
+            if line.startswith("Student ID"):
+                return line.split(":", 1)[1].strip()
+
+work_file = "burn_work.txt"               # Stores the number of loop rounds
 
 def work(rounds):                         # Performs CPU-bound calculations
     result = 0                            # Stores the calculation result
@@ -47,6 +53,6 @@ def main():                               # Runs the CPU-bound program
 
 if __name__ == "__main__":                # Runs only when started directly
     if "--quiet" not in sys.argv:        # Checks if the header should be printed
-        print(f"ID=240108019 HOST={socket.gethostname()} "
+        print(f"ID={read_student_id()} HOST={socket.gethostname()} "
               f"TIME={datetime.now():%Y-%m-%d %H:%M:%S}")
     main()                                # Starts the program
