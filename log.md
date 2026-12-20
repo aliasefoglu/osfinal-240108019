@@ -66,3 +66,33 @@ Note: This entry was documented on the morning of Day 3.
   the semaphore gives a deadlock.
 - A global order for taking forks breaks circular wait, but it is not fully fair
   (philosophers 0 and 4 ate about half as often).
+
+
+
+
+## Day 4 - 2026-12-20
+Working hours: 19:50 - 21:00
+
+### Work completed
+- Wrote the Part E predictions before running anything and committed them.
+- Part E: disk.py (FCFS, SSTF, SCAN, CLOOK) and fileio.py (4 KB / 64 KB / 1 MB blocks,
+  one fsync at the end, fsync after every 4 KB block, two reads in a row).
+- Answered Q12-Q14 in e_results.md.
+- Made the final report.pdf (10 pages) with prediction / result / why different tables
+  for every part, the answers to Q1-Q14, screenshots and the "What surprised me" page.
+
+### Problems and solutions
+- The first versions of disk.py and fileio.py did not follow the task text (MOVE instead
+  of TOTAL, no 64 KB test, different fsync tests). I found it by reading the task again,
+  corrected both programs and ran them again.
+- With 4 KB blocks, writing with fsync at the end was slightly faster than without fsync.
+  The runs overlap (0.617-0.843 s vs 0.700-0.723 s), so I explained it as run-to-run
+  variation, not as a real effect of fsync.
+- The second read of the file was not faster than the first, probably because the file
+  was still in the cache after writing it.
+
+### What I learned
+- Writing without fsync can return before the data is on the disk; fsync after every
+  small block made writing about 20 times slower.
+- For an SSD, ordering requests by cylinder helps much less than on a hard disk, but
+  merging small requests into big ones still helps a lot (1 MB blocks 14x faster).

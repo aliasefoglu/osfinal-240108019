@@ -14,3 +14,11 @@ December 17, 2026. I asked AI about the project rules, the repo name, and Git er
 
 - Prompt: Asked AI to explain CPU scheduling, page replacement algorithms, race conditions, semaphores and deadlocks.
 - Use: I used the explanations to understand the concepts and review my work for Parts B, C and D.
+
+## Day 4 - 2026-12-20
+
+- Prompt: Explain FCFS, SSTF, SCAN, and CLOOK disk scheduling algorithms.
+- Use: Studied how each algorithm selects disk requests and calculates total head movement.
+
+- Prompt: Explain how fsync, block size, and file caching affect file I/O performance.
+- Use: Improved my understanding of disk performance and the differences between HDD and SSD scheduling.
