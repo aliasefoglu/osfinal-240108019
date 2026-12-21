@@ -22,3 +22,9 @@ December 17, 2026. I asked AI about the project rules, the repo name, and Git er
 
 - Prompt: Explain how fsync, block size, and file caching affect file I/O performance.
 - Use: Improved my understanding of disk performance and the differences between HDD and SSD scheduling.
+
+## Day 5 - 2026-12-21
+
+- Prompt: Asked AI for suggestions on the design and layout of the defense presentation.
+- Use: Used AI suggestions to improve the visual design, organize slide content,
+  and present the experimental results more clearly in Canva.

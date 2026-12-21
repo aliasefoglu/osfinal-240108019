@@ -111,3 +111,31 @@ Working hours: 19:50 - 21:40
   merging small requests into big ones still helps a lot (1 MB blocks 14x faster).
 - My programs must follow the exact rules also for other parameters (for example another
   head position or another student ID), not only for my own numbers.
+
+
+
+## Day 5 - 2026-12-21
+Working hours: 10:00 - 17:30
+
+### Work completed
+- Completed the final report.pdf and the 12-slide presentation for the defense.
+- Prepared the presentation in Canva, covering all five parts (A-E) of the project.
+- Included handwritten calculations, program outputs, diagrams and experimental
+  results in the presentation.
+- Compared my initial predictions with the actual results and explained the
+  main differences.
+- Organized the presentation to explain my work within the 10-12 minute defense.
+- Updated ai_use.md with today's use of AI.
+
+### Problems and solutions
+- There were too many results to include in a short presentation, so I selected
+  the most important measurements and findings from each part.
+- Some slides contained too much information, so I simplified their layout
+  and used tables, diagrams and short explanations instead of long text.
+
+### What I learned
+- Presenting experimental results clearly is as important as obtaining them.
+- I should be able to explain not only what my programs produced, but also
+  why they produced those results.
+- Observing no errors during an experiment does not guarantee that a program
+  is correct.
