@@ -28,3 +28,9 @@ December 17, 2026. I asked AI about the project rules, the repo name, and Git er
 - Prompt: Asked AI for suggestions on the design and layout of the defense presentation.
 - Use: Used AI suggestions to improve the visual design, organize slide content,
   and present the experimental results more clearly in Canva.
+
+
+## Day 6 - 2026-12-22 - Defense preparation
+
+- Prompt: Asked AI to explain LRU and Clock page replacement algorithms, including their working principles and page fault calculations.
+- Use: Used the explanations to improve my theoretical understanding of Part C and prepare for the project defense.

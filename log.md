@@ -139,3 +139,10 @@ Working hours: 10:00 - 17:30
   why they produced those results.
 - Observing no errors during an experiment does not guarantee that a program
   is correct.
+
+
+
+## Day 6 - 2026-12-22 - Final update
+
+- Added the GitHub repository link to the final report.
+- Changed the repository visibility to public.
